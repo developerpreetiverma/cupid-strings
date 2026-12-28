@@ -1,0 +1,22 @@
+{
+  "name": "cupid-strings",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/copy-assets.mjs",
+    "predev": "npm run assets",
+    "dev": "vite --port 5273 --strictPort",
+    "prebuild": "npm run assets",
+    "build": "vite build",
+    "preview": "vite preview --port 5274"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/sacramento": "^6.0.0",
+    "@mediapipe/selfie_segmentation": "^0.1.1675465747"
+  }
+}
