@@ -2,6 +2,8 @@
 
 Tiny cupids paint a photo in the night sky and sign it with a name. Frontend only: the photo is cut out and painted in the browser and is never uploaded.
 
+Try it live: https://developerpreetiverma.github.io/cupid-strings/
+
     npm install
     npm run dev      # http://localhost:5273
     npm run build    # static site in dist/
