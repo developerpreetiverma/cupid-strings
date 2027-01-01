@@ -12,4 +12,5 @@ Try it live: https://developerpreetiverma.github.io/cupid-strings/
 - `src/portrait.js`: plans strokes and strings from the photo (`CUPIDS` sets the flock size)
 - `src/matte.js`: background removal
 - `src/handwriting.js`: turns a name into pen movements
-- `src/sprites.js`, `src/demo.js`: cupid, heart, cloud and sample portrait artwork
+- `src/sprites.js`: cupid, heart and cloud artwork
+- `src/sample.webp`: the sample portrait, a picture with a see-through background. Replace it to change the sample

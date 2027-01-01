@@ -4,7 +4,7 @@ import '@fontsource/alegreya-sans/700.css'
 import './style.css'
 import { Scene } from './scene.js'
 import { cutOut } from './matte.js'
-import { demoPortrait } from './demo.js'
+import sampleUrl from './sample.webp'
 import { planPortrait } from './portrait.js'
 import { planName } from './handwriting.js'
 
@@ -16,6 +16,9 @@ let noteTimer, photo = null, current = null, thumb = ''
 
 const say = (text, bad = false) => { status.textContent = text; status.classList.toggle('bad', bad) }
 const paint = () => new Promise((ok) => setTimeout(ok, 40)) // lets the status text appear before heavy work
+
+// What the cupids paint before you add a photo: a picture with its background already removed
+async function sample() { const img = new Image(); img.src = sampleUrl; await img.decode(); return img }
 
 async function choose(file) {
   if (!file) return
@@ -33,7 +36,7 @@ async function begin(e) {
   go.disabled = true
   try {
     say(photo ? 'Cutting you out of the background' : 'Waking the cupids'); await paint()
-    const { image, found } = photo ? await cutOut(photo) : { image: demoPortrait(), found: true }
+    const { image, found } = photo ? await cutOut(photo) : { image: await sample(), found: true }
     say('Handing out the strings'); await paint()
     const name = $('name').value.normalize('NFC').trim()
     await document.fonts.load('40px "Sacramento"', name || 'A')
